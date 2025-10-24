@@ -1,0 +1,216 @@
+/* estilo.css */
+:root {
+  --primary: #0b1220;
+  --accent: #f5c518;
+  --bg: #f6f7fb;
+  --text: #1f2937;
+  --muted: #666;
+  --radius: 10px;
+  --transition: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* TOPO / NAV */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 40px;
+  background: var(--primary);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.brand svg {
+  width: 50px;
+  height: 50px;
+}
+
+.nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.nav a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(rgba(11,18,32,0.8), rgba(11,18,32,0.8)), url('https://picsum.photos/1920/800?random=5');
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 120px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 40px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.btn {
+  background: var(--accent);
+  color: #000;
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition);
+}
+
+.btn:hover {
+  background: #e0b800;
+}
+
+/* SEÇÕES */
+.section {
+  padding: 80px 20px;
+}
+
+.section.alt {
+  background: #fff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.two-col {
+  display: grid;
+  gap: 30px;
+  grid-template-columns: 1fr 1fr;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* BULLETS */
+.bullets {
+  list-style: none;
+  margin-top: 16px;
+}
+
+.bullets li {
+  margin-bottom: 10px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.bullets li::before {
+  content: "✔";
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+}
+
+/* FORMULÁRIO */
+.form label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  margin-top: 6px;
+  font-family: inherit;
+}
+
+/* FAQ */
+.faq {
+  margin: 10px 0;
+  padding: 12px;
+  background: #fff;
+  border-radius: var(--radius);
+  border: 1px solid #ddd;
+}
+
+.faq summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq[open] {
+  border-color: var(--accent);
+}
+
+/* RODAPÉ */
+.footer {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px;
+  margin-top: 40px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer .mini-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.footer .dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+  .nav {
+    display: none; /* pode evoluir para menu hambúrguer */
+  }
+}
